@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Match Results{% endblock %}
+
+{% block content %}
+    <h1>Match Results</h1>
+    <p>{{ user_a }} vs {{ user_b }}</p>
+    <h2>Score: {{ score | round(1) }}%</h2>
+    {% if shared %}
+        <p>Shared interests:</p>
+        <ul>
+            {% for topic in shared %}
+                <li>{{ topic }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No shared interests found.</p>
+    {% endif %}
+    <br>
+    <a href="/">Try another</a>
+{% endblock %}

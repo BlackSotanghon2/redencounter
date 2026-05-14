@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}r/encounter{% endblock %}
+
+{% block content %}
+    <h1>r/encounter</h1>
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}    
+    <p>Find people nearby that share your interests.</p>
+    <form method="POST" action="/match" id="matchform">
+        <label>Your GitHub username:</label>
+        <input type="text" name="user_a">
+        <br><br>
+        <label>Their GitHub username:</label>
+        <input type="text" name="user_b">
+        <br><br>
+        <button type="submit" id="submitbtn">Check Match</button>
+        <p id="loading" style="display:none">Fetching data, please wait...</p>
+    </form>
+
+    <script>
+        document.getElementById("matchform").addEventListener("submit", function() {
+            document.getElementById("submitbtn").disabled = true;
+            document.getElementById("loading").style.display = "block";
+        });
+    </script>
+{% endblock %}
